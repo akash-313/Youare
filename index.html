@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Special Message For You</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      background: radial-gradient(circle at bottom, #1a103c, #050515);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      overflow: hidden;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: white;
+    }
+
+    /* Animated stars background */
+    .stars {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: url('https://www.transparenttextures.com/patterns/stardust.png');
+      opacity: 0.8;
+      z-index: 1;
+    }
+
+    /* Romantic glowing card */
+    .card {
+      margin-top: 40px;
+      padding: 20px 30px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      text-align: center;
+      box-shadow: 0 8px 32px 0 rgba(255, 46, 99, 0.37);
+      z-index: 10;
+      max-width: 90%;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .title {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #ff4b72;
+      text-shadow: 0 0 10px #ff2e63;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: #ffd1dc;
+      line-height: 1.5;
+    }
+
+    /* Animation scene canvas */
+    .scene {
+      position: relative;
+      width: 100%;
+      height: 250px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      z-index: 10;
+      margin-bottom: 50px;
+    }
+
+    .moon {
+      position: absolute;
+      top: -40px;
+      width: 120px;
+      height: 120px;
+      background: #fffdf0;
+      border-radius: 50%;
+      box-shadow: 0 0 40px #fffdf0;
+    }
+
+    /* Characters silhouettes */
+    .girl {
+      font-size: 80px;
+      transform: scaleX(-1);
+      margin-left: 20px;
+      z-index: 3;
+    }
+
+    .boy {
+      font-size: 80px;
+      animation: approach 3s ease-out forwards;
+      z-index: 3;
+    }
+
+    @keyframes approach {
+      0% {
+        transform: translateX(-150px);
+        opacity: 0;
+      }
+      100% {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating Heart Effect */
+    .floating-heart {
+      position: absolute;
+      color: #ff2e63;
+      font-size: 20px;
+      animation: floatUp 4s linear infinite;
+      z-index: 5;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) scale(1.4);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars"></div>
+
+  <div class="card">
+    <div class="title">I Have Something For You... ❤️</div>
+    <div class="subtitle" id="typewriter"></div>
+  </div>
+
+  <div class="scene">
+    <div class="moon"></div>
+    <div class="boy">🤵🏻‍♂️</div>
+    <div class="girl">👩🏻‍💼</div>
+  </div>
+
+  <script>
+    // Typewriter effect for proposal text
+    const text = "তুমি কি আমার বাকি জীবনটার সঙ্গী হবে? Will You Marry Me? 💍✨";
+    let index = 0;
+    const speed = 100;
+
+    function typeWriter() {
+      if (index < text.length) {
+        document.getElementById("typewriter").innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeWriter, speed);
+      }
+    }
+
+    // Floating hearts creation
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('floating-heart');
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.bottom = '0px';
+      heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+
+    window.onload = () => {
+      typeWriter();
+      setInterval(createHeart, 300);
+    };
+  </script>
+
+</body>
+  </html>
